@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PasswordGenerator</title>
+    <link rel="icon" type="image/png" href="src/image/fav_icon.jpg">
+    <link rel="stylesheet" href="src/output.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/zxcvbn/4.4.2/zxcvbn.js"></script>
+    <script src="src/script.js" defer></script>
+
+</head>
+<body class="bg-neutral-700 font-Exo-2 text-sm md:text-base lg:text-lg">
+
+<!-- SVGs -->
+<svg class="hidden">
+    <symbol>
+        <svg id="copy-svg" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+             stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25ZM6.75 12h.008v.008H6.75V12Zm0 3h.008v.008H6.75V15Zm0 3h.008v.008H6.75V18Z"/>
+        </svg>
+        <svg id="check-svg" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+             stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/>
+        </svg>
+        <svg id="up-svg" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+             stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5"/>
+        </svg>
+        <svg id="down-svg" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+             stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
+        </svg>
+        <svg id="check-rounded-svg" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+             stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z"/>
+        </svg>
+        <svg id="notice-svg" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
+        </svg>
+        <svg id="time-svg" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+        </svg>
+
+
+    </symbol>
+</svg>
+
+<!-- Generator Box -->
+<section id="password-box"
+         class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-11/12 sm:w-3/4 md:w-2/3 lg:w-1/2 grid grid-cols-1 gap-y-3 p-2 md:p-4 bg-neutral-300 rounded-xl shadow-2xl shadow-neutral-300/50">
+
+    <!--  Generated Password  -->
+    <div class="w-full flex items-center justify-center text-base">
+        <!--    Password    -->
+        <div id="generated-pass"
+             class="hide-scrollbar rounded-l-xl w-5/6 h-full overflow-x-auto px-2.5 text-nowrap -tracking-wider py-2 bg-lime-300/80 border-2 border-lime-500 border-r-0 font-Mono text-gray-700">
+            Password
+        </div>
+        <button id="copy-password"
+                class="h-full w-1/6 flex items-center justify-center cursor-pointer bg-indigo-300/80 border-2 border-indigo-500 border-l-gray-500 rounded-r-xl">
+            <svg class="w-7 h-7 min-h-7 min-w-7 text-indigo-900">
+                <use href="#copy-svg"></use>
+            </svg>
+            <svg class="w-7 h-7 min-h-7 min-w-7 hidden text-indigo-900">
+                <use href="#check-svg"></use>
+            </svg>
+        </button>
+    </div>
+
+    <!--  Password Strength  -->
+    <div id="pass-strength" class="flex opacity-0 transition items-center justify-center gap-x-4 text-sm md:text-base">
+        <span class="text-gray-700 tracking-tight font-semibold">password Strength?</span>
+        <span class="p-1.5 rounded-xl strength-bg strength-text capitalize"></span>
+        <svg id="show-hint" class="w-5 h-5 min-w-5 min-h-5 sm:w-5 sm:h-6 sm:min-w-6 sm:min-h-6 strength-text cursor-pointer"><use href="#notice-svg"></use></svg>
+        <svg id="show-time-to-crack" class="w-5 h-5 min-w-5 min-h-5 sm:w-6 sm:h-6 sm:min-w-6 sm:min-h-6 strength-text cursor-pointer"><use href="#time-svg"></use></svg>
+    </div>
+
+    <!--  Password Length  -->
+    <div class="flex items-center justify-center gap-x-1.5 *:text-center *:rounded-xl *:border-2 *:border-gray-700">
+        <button id="pass-length-down"
+                class="w-1/8 flex items-center justify-center p-1.5 text-gray-800 cursor-pointer active:bg-gray-400/40">
+            <svg
+                    class="w-7 h-7 min-h-7 min-w-7">
+                <use href="#down-svg"></use>
+            </svg>
+        </button>
+        <input id="pass-length"
+               class="w-6/8 transition-all text-sm md:text-base outline-0 focus:bg-gray-400/40 py-2 placeholder:text-black/80 font-semibold"
+               type="number"
+               max="64" min="5" placeholder="Length (5, 64)">
+        <button id="pass-length-up"
+                class="w-1/8 flex items-center justify-center p-1.5 text-gray-800 cursor-pointer active:bg-gray-400/40">
+            <svg
+                    class="w-7 h-7 min-h-7 min-w-7">
+                <use href="#up-svg"></use>
+            </svg>
+        </button>
+    </div>
+
+    <!--  Password configs  -->
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2 mt-3 *:w-full *:text-sm *:md:text-base">
+
+        <!--    Uppercase    -->
+        <div class="has-checked:border-cyan-800 has-checked:bg-cyan-200 transition border-2 border-rose-800 bg-rose-200 p-2 w-max rounded-xl flex items-center justify-between gap-x-1.5">
+            <input type="checkbox" id="upper-case" class="checkbox-input appearance-none hidden peer" checked>
+            <label for="upper-case" class="capitalize cursor-pointer text-cyan-900 w-full">Uppercase Letters</label>
+            <svg class="w-6 h-6 min-h-6 min-w-6 invisible peer-checked:visible text-cyan-800">
+                <use href="#check-rounded-svg"></use>
+            </svg>
+        </div>
+
+        <!--    Number    -->
+        <div class="has-checked:border-cyan-800 has-checked:bg-cyan-200 transition border-2 border-rose-800 bg-rose-200 p-2 w-max rounded-xl flex items-center justify-between gap-x-1.5">
+            <input type="checkbox" id="number" class="checkbox-input appearance-none hidden peer" checked>
+            <label for="number" class="capitalize cursor-pointer text-cyan-900 w-full">Number</label>
+            <svg class="w-6 h-6 min-h-6 min-w-6 invisible peer-checked:visible text-cyan-800">
+                <use href="#check-rounded-svg"></use>
+            </svg>
+        </div>
+
+        <!--    Uppercase    -->
+        <div class="has-checked:border-cyan-800 has-checked:bg-cyan-200 transition border-2 border-rose-800 bg-rose-200 p-2 w-max rounded-xl flex items-center justify-between gap-x-1.5">
+            <input type="checkbox" id="lower-case" class="checkbox-input appearance-none hidden peer" checked>
+            <label for="lower-case" class="capitalize cursor-pointer text-cyan-900 w-full">Lowercase Letters</label>
+            <svg class="w-6 h-6 min-h-6 min-w-6 invisible peer-checked:visible text-cyan-800">
+                <use href="#check-rounded-svg"></use>
+            </svg>
+        </div>
+
+        <!--    Symbols    -->
+        <div class="has-checked:border-cyan-800 has-checked:bg-cyan-200 transition border-2 border-rose-800 bg-rose-200 p-2 w-max rounded-xl flex items-center justify-between gap-x-1.5">
+            <input type="checkbox" id="symbols" class="checkbox-input appearance-none hidden peer" checked>
+            <label for="symbols" class="capitalize cursor-pointer text-cyan-900 w-full">Symbols</label>
+            <svg class="w-6 h-6 min-h-6 min-w-6 invisible peer-checked:visible text-cyan-800">
+                <use href="#check-rounded-svg"></use>
+            </svg>
+        </div>
+
+        <!--    Duplicate    -->
+        <div class="has-checked:border-cyan-800 has-checked:bg-cyan-200 transition border-2 border-rose-800 bg-rose-200 p-2 w-max rounded-xl flex items-center justify-between gap-x-1.5">
+            <input type="checkbox" id="duplicate" class="checkbox-input appearance-none hidden peer" checked>
+            <label for="duplicate" class="capitalize cursor-pointer text-cyan-900 w-full">No Duplicate</label>
+            <svg class="w-6 h-6 min-h-6 min-w-6 invisible peer-checked:visible text-cyan-800">
+                <use href="#check-rounded-svg"></use>
+            </svg>
+        </div>
+
+        <!--    Add word    -->
+        <div class="flex items-center justify-center">
+            <input id="suggested-text" type="text" placeholder="Add text" autocomplete="off"
+                   class="transition border-2 w-3/4 p-2 border-gray-600 border-r-gray-600 rounded-l-xl outline-0 font-semibold focus:border-cyan-800 focus:bg-cyan-200 placeholder:text-gray-700">
+            <span id="suggest-word"
+                  class="border-2 w-1/4 px-1 py-2 border-gray-600 font-bold flex items-center justify-center border-l-0 rounded-r-xl">0</span>
+        </div>
+
+    </div>
+
+    <!--  Generate Password Btn  -->
+    <button id="generate-btn"
+            class="rounded-xl p-2 transition outline-0 btn-active  tracking-widest font-semibold border-2 transform">
+        Generate
+    </button>
+
+    <!--  Notif Bar  -->
+    <div id="notif-bar" class="absolute -top-14 lg:-top-10 inset-x-0 flex items-center justify-center"></div>
+
+</section>
+
+</body>
+</html>

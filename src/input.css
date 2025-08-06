@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@font-face {
+    font-family: 'Exo_2';
+    src: url("./fonts/Exo2-Regular.ttf");
+}
+
+@font-face {
+    font-family: 'Mono';
+    src: url("./fonts/RobotoMono-VariableFont_wght.ttf");
+}
+
+
+
+@keyframes width-0 {
+    to {
+        width: 0;
+    }
+}
+
+@keyframes popout-notif {
+    from {
+        transform: translateY(-30px);
+        opacity: 0;
+    }
+    20%, 85% {
+        transform: translateY(0);
+        opacity: 100%;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes check-box-anime {
+    to {
+        scale: 135%;
+    }
+}
+
+@layer components {
+
+    .font-Exo-2 {
+        font-family: "Exo_2", serif;
+    }
+
+    input::-webkit-outer-spin-button, input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    input[type="number"] {
+        -moz-appearance: textfield;
+    }
+
+    .font-Mono {
+        font-family: "Mono", serif;
+    }
+
+    .hide-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .weak-strength{
+        @apply bg-rose-300 text-rose-800
+    }
+    .medium-strength{
+        @apply bg-amber-300 text-amber-800
+    }
+    .strong-strength{
+        @apply bg-green-300 text-green-800
+    }
+    .very-strong-strength{
+        @apply bg-violet-300 text-violet-800
+    }
+
+    .strength-bg{
+        @apply bg-(--backgroundStrength)
+    }
+    .strength-text{
+        @apply text-(--textStrength)
+    }
+
+
+    .width-0-animation {
+        animation: width-0 ease-in-out var(--notif-time) forwards 1;
+    }
+
+    .notif-popout {
+        animation: popout-notif linear var(--notif-time) forwards 1;
+    }
+
+    .check-anime {
+        animation: check-box-anime ease-in-out 250ms alternate forwards 2;
+    }
+
+    .btn-active {
+        @apply text-white border-indigo-600 bg-indigo-600 active:bg-transparent active:text-indigo-600 active:scale-95 cursor-pointer
+    }
+
+    .btn-not-active {
+        @apply border-gray-800 text-gray-800 cursor-not-allowed opacity-75
+    }
+
+}
